@@ -1,0 +1,43 @@
+
+services:
+  app:
+    build: .
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    environment:
+      HTTP_ADDR: ":8080"
+      RATE_LIMIT: "${RATE_LIMIT:-1000}"
+      RATE_BURST: "${RATE_BURST:-100}"
+
+      S3_ENDPOINT: "s3:8333"
+      S3_ACCESS_KEY: "auditadmin"
+      S3_SECRET_KEY: "auditsecret123"
+      S3_BUCKET: "audit-logs"
+      S3_SECURE: "false"
+
+    depends_on:
+      - s3
+
+    stop_grace_period: 25s
+
+  s3:
+    image: chrislusf/seaweedfs:4.56
+
+    command: ["mini", "-dir=/data"]
+
+    environment:
+      AWS_ACCESS_KEY_ID: "auditadmin"
+      AWS_SECRET_ACCESS_KEY: "auditsecret123"
+      S3_BUCKET: "audit-logs"
+
+    ports:
+      - "127.0.0.1:8333:8333"
+      - "127.0.0.1:8888:8888"
+
+    volumes:
+      - s3-data:/data
+
+volumes:
+  s3-data:

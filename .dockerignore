@@ -1,0 +1,8 @@
+.git
+.gitignore
+go-microservice
+.DS_Store
+.idea
+.vscode
+*.zip
+*.log

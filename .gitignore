@@ -1,0 +1,7 @@
+/go-microservice
+/.DS_Store
+/.idea/
+/.vscode/
+*.log
+/coverage.out
+/coverage.html
